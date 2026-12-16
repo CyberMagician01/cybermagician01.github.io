@@ -1,81 +1,304 @@
+@font-face {
+  font-family:Manrope;
+  src:url("assets/manrope.woff2") format("woff2");
+  font-weight:200 800;
+  font-display:swap;
+}
 *{box-sizing:border-box}
-:root{--bg:#f9f9f5;--ink:#171919;--soft:#565b5c;--rule:#d9dbd6;--accent:#f65220;--mono:Consolas,'Courier New',monospace}
-:root[data-theme=dark]{color-scheme:dark;--bg:#141619;--ink:#f7f7f2;--soft:#b1b6ba;--rule:#383b3e;--accent:#ff7140}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
-a,button{font:inherit;font-weight:600;color:inherit;text-decoration:none;cursor:pointer}
-button{background:none;border:0;padding:0}
-a:hover,button:hover,.project:hover h3{color:var(--accent)}
-:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-.wrap{width:min(88%,1216px);margin:auto}
-header{border-bottom:1px solid var(--rule)}
-.bar,nav,.brand,.actions,.actions a,.heading,.filters,footer,h3,#about a{display:flex;align-items:center}
-.bar,.heading,footer,h3{justify-content:space-between}
-.bar{height:82px}
-.brand{gap:11px;font-size:21px;letter-spacing:-.9px;font-weight:700}
-nav{gap:36px;font-size:15px}
-svg{width:20px;height:20px}
+:root{
+  --bg:#f8fbff;--surface:white;--ink:#0b1c38;--soft:#485f7d;--muted:#59728f;
+  --blue:#0069ec;--sky:#10acfc;--line:#cfdfef;--ui:#ffffffb8;--inactive:#eaf3fc;
+  --haze:#b5e1ff;--cloud:#e2f2ff;--ring:#329af79c;--panel-shadow:0 5px 18px #29669e10,inset 0 1px 0 #ffffff91;
+  --gradient:linear-gradient(112deg,#075af2 3%,#0589ff 61%,#01b5f2);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;--bg:#060f1f;--surface:#0e2035;--ink:#f0f7ff;--soft:#b5c9e3;--muted:#95b4da;
+  --blue:#53b9ff;--sky:#54dbff;--line:#264460;--ui:#102339cc;--inactive:#192f49;
+  --haze:#0d498c;--cloud:#0a2547;--ring:#50c4ff9e;--panel-shadow:0 5px 18px #0003,inset 0 1px 0 #b2e5ff0a;
+  --gradient:linear-gradient(111deg,#4c8fff,#42cbff 72%,#5deafa);
+}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{cursor:pointer;font:inherit;font-weight:700;color:inherit;text-decoration:none;transition:color .2s,background .22s,box-shadow .25s,transform .25s}
+button{border:0;background:none;padding:0}
+button:hover,a:hover{color:var(--blue)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+svg{display:block;flex:none;width:20px;height:20px}
 .symbols{position:absolute;width:0;height:0}
-#theme{border:1px solid var(--rule);border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
-.sun,[data-theme=dark] .moon{display:none}
-[data-theme=dark] .sun{display:block}
-.hero{display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(44px,5vw,75px) 0}
-.intro{position:relative;z-index:1}
-.eyebrow,.label,figcaption{font:600 13px var(--mono);letter-spacing:1.2px;text-transform:uppercase}
-.eyebrow{display:flex;align-items:center;gap:11px}
-.eyebrow span{width:9px;height:9px;background:var(--accent);border-radius:50%}
-h1,h2,h3,p,figure{margin:0}
-h1{font-size:clamp(48px,5.55vw,76px);line-height:1.035;letter-spacing:-.067em;margin:25px 0 21px}
-em{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em}
-b{color:var(--accent)}
-p{line-height:1.6;color:var(--soft)}
-.intro p{max-width:26em;font-size:clamp(17px,1.42vw,20px);letter-spacing:-.01em}
-.actions{margin-top:32px;gap:28px;font-size:15px}
-.actions a,#about a{gap:10px;width:fit-content}
-.actions .primary{color:var(--bg);background:var(--ink);padding:16px 21px;border-radius:9px;gap:17px}
-.primary:hover{background:var(--accent);color:#121313}
-.primary svg{width:17px;height:17px}
 .out{width:15px;height:15px}
-figure{position:relative;width:106%;margin-left:-3%}
-figure img,canvas{display:block;width:100%;height:auto}
-figure img{position:absolute;inset:0}
-figcaption{position:absolute;bottom:1%;right:4%;font-size:11px;letter-spacing:.7px;color:var(--soft)}
-#work,#about,footer{border-top:1px solid var(--rule)}
-#work{padding:44px 0 74px}
-h2{font-size:clamp(30px,2.8vw,40px);letter-spacing:-.055em}
-.filters{gap:5px}
-.filters button{padding:10px 17px;border-radius:24px;font-size:14px;color:var(--soft)}
-.filters button:hover{outline:1px solid var(--rule)}
-.filters [aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:2.3%;row-gap:46px;margin-top:32px}
-.project{font-weight:400;color:var(--ink)}
-.art{border-radius:13px;overflow:hidden}
-.art canvas{transition:transform .4s}
-.project:hover canvas{transform:scale(1.045)}
-.map{background:#192425}.bees{background:#ffe7b6}.warehouse{background:#d7e4f5}
-.pose{background:#e0e8d6}.tracks{background:#23232b}.data{background:#f6d8c8}
-.label{margin-top:22px;color:var(--soft);font-size:12px;letter-spacing:.6px}
-h3{margin:9px 0;font-size:clamp(20px,1.65vw,24px);letter-spacing:-.04em}
-h3 svg{flex:none;width:18px}
-.project p{font-size:16px}
-#about{display:grid;grid-template-columns:34% 1fr;padding:65px 0;gap:10px}
-#about p{max-width:40em;font-size:18px;margin-bottom:22px}
-#about p:first-child{color:var(--ink);font-size:24px;line-height:1.4;letter-spacing:-.025em}
-footer{padding:27px 0 32px;color:var(--soft);font-size:14px}
-@media(max-width:1000px){
-.projects{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4%}
-.hero{grid-template-columns:54% 46%}
-.intro p{max-width:93%}
-h1{font-size:5.65vw}
+.wrap{width:min(87%,1320px);margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--ui)}
+.bar,nav,.tools,.brand,.github,.actions,.actions a,.heading,.filters,footer,h3,#about a,figcaption,.panel,.panel button,.switch,.eyebrow{display:flex;align-items:center}
+.bar,.heading,footer,h3{justify-content:space-between}
+.bar{position:relative;height:84px}
+.brand{gap:10px;font-size:23px;letter-spacing:-1.16px;font-weight:800}
+.brand img{transition:transform .6s}
+.brand:hover img{transform:rotate(-60deg)}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:38px;font-size:15px;color:var(--soft)}
+nav a{position:relative;padding:11px 0}
+nav a[aria-current]{color:var(--blue)}
+nav a::after{content:"";position:absolute;bottom:1px;left:0;width:100%;height:2px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform .25s}
+nav a[aria-current]::after{transform:scaleX(.55)}
+nav a:hover::after{transform:scaleX(1)}
+.tools{gap:14px}
+#theme,.github,.secondary,.switch,#scan,#motion{border:1px solid var(--line);background:var(--ui);box-shadow:var(--panel-shadow);border-radius:30px}
+#theme{width:41px;height:41px;display:grid;place-items:center}
+#theme:hover{transform:rotate(22deg)}
+.github{gap:9px;font-size:14px;padding:10px 17px}
+.github .out{width:13px}
+.sun,[data-theme=dark] .moon,.play,.paused .pause{display:none}
+[data-theme=dark] .sun,.paused .play{display:block}
+.hero{
+  position:relative;isolation:isolate;overflow:clip;border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse 47% 77% at 79% 51%,var(--haze),transparent 70%),
+    linear-gradient(104deg,var(--bg) 17%,var(--cloud) 84%,var(--bg))
+}
+.hero-inner{display:grid;grid-template-columns:49% 51%;align-items:center;padding:clamp(30px,3.1vw,58px) 0}
+.horizon,.horizon::before,#terrain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.horizon::before{content:"";background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:53px 53px;mask-image:linear-gradient(90deg,transparent 20%,#000 94%);opacity:.48}
+.intro{position:relative;z-index:1;padding-bottom:3%}
+.eyebrow{font-size:clamp(16px,1.3vw,21px);font-weight:650;letter-spacing:-.4px;gap:.28em}
+.eyebrow strong{color:var(--blue);font-weight:760}
+.eyebrow i{width:9px;height:9px;margin:0 9px 0 4px;border-radius:50%;background:#12adff;box-shadow:0 0 0 5px #32bcff23;animation:pulse 2.8s infinite}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(44px,5.24vw,79px);font-weight:800;line-height:1.115;letter-spacing:-.062em;word-spacing:.06em;margin:21px 0 25px;white-space:nowrap}
+h1 span{font-weight:600}
+em{display:inline-block;padding-right:.08em;font-style:normal;background:var(--gradient);color:transparent;background-clip:text}
+p{color:var(--soft);line-height:1.68}
+.intro p{font-size:clamp(17px,1.32vw,20px);max-width:min(27.9em,94%);letter-spacing:-.011em}
+.actions{gap:16px;margin-top:36px;font-size:15px}
+.actions a{gap:11px;height:53px;justify-content:center;border-radius:13px;padding:0 24px}
+.actions .primary{gap:22px;background:linear-gradient(110deg,#075be8,#008df8);color:white;box-shadow:inset 0 1px 0 #ffffff38,0 9px 25px -6px #067cff78}
+.primary svg{width:18px}
+.primary:hover svg{animation:jump 1s infinite}
+.actions a:hover,.github:hover,#scan:hover,#motion:hover{transform:translateY(-3px);box-shadow:0 7px 20px #0698ff35}
+.intro>*{animation:arrive .78s backwards cubic-bezier(.2,.7,.22,1)}
+.intro h1{animation-delay:.08s}.intro p{animation-delay:.16s}.intro .actions{animation-delay:.24s}
+
+/* The model, projected label and platform share a 4:3 coordinate system. */
+.stage{position:relative;width:114%;margin-left:-5%}
+.viewport{position:relative;aspect-ratio:4/3;isolation:isolate}
+#model,#poster{position:absolute;width:100%;height:100%;display:block;inset:0}
+#model{cursor:grab;touch-action:pan-y;outline-offset:-16px;border-radius:38px}
+#model:active{cursor:grabbing}
+#poster{pointer-events:none;transition:opacity .4s}
+.ready #poster{opacity:0}
+.base{position:absolute;top:79%;left:50%;width:90%;aspect-ratio:1;transform:translate(-50%,-50%) scaleY(.275);z-index:-1;border-radius:50%;
+ background:radial-gradient(closest-side,#30bfff1c,transparent 75%,#2cb7ff1c 82%,#8de8ff42 86%,#ffffff21 88%,transparent 92%);
+ border:1px solid var(--ring)}
+.base::before,.base::after,.radar{content:"";position:absolute;border-radius:50%}
+.base::before{inset:5%;border:2px solid var(--ring);box-shadow:0 0 22px #36ceff96,inset 0 0 26px #00a2ff60;outline:4px solid #ffffffb3}
+.base::after{inset:-6%;border:1px dashed var(--ring);background:repeating-conic-gradient(var(--ring) 0 .25deg,transparent .3deg 2.5deg);mask-image:radial-gradient(closest-side,transparent 86%,black 86.5% 90%,transparent 90.5% 99%,black 99%)}
+.radar{inset:2%;animation:spin 21s linear infinite;background:conic-gradient(transparent 2%,#13aaff30 18%,#4ceaff 21%,transparent 21.3% 56%,#5cdefe31 72%,#117dff 75%,transparent 75.3%);mask-image:radial-gradient(closest-side,#0004 78%,#0007 83%,#000 84% 90%,transparent 91% 97%,black 97%)}
+.scanning .radar{animation-duration:6s}
+.tag{position:absolute;pointer-events:none;color:var(--blue);font:600 12px Consolas,monospace}
+.tag i{position:absolute;left:-4px;top:-4px;border-radius:50%;width:9px;height:9px;background:var(--blue);border:2px solid white;box-shadow:0 0 0 4px #049dff30}
+.tag span{position:absolute;white-space:nowrap;right:37px;bottom:37px;padding:6px 11px;border-radius:7px;border:1px solid var(--ring);background:var(--ui);box-shadow:var(--panel-shadow)}
+.tag::before{content:"";position:absolute;right:0;bottom:0;width:54px;height:1px;background:var(--blue);transform:rotate(45deg);transform-origin:100% 50%}
+.stage:not(.ready) .tag,.flat #scan,.flat figcaption,.flat #model{display:none}
+.panel{position:relative;gap:10px;justify-content:center;margin-top:4px}
+.switch,#scan,#motion{height:44px;backdrop-filter:blur(12px);background:var(--ui)}
+.switch{padding:4px}
+.panel button{gap:7px;font-size:13px;color:var(--soft);justify-content:center}
+.panel svg{width:17px;height:17px}
+.switch button{padding:0 14px;height:100%;border-radius:22px}
+.panel button:hover{color:var(--blue)}
+.panel .switch [aria-pressed=true],#scan[aria-pressed=true]{background:#096be9;color:white;box-shadow:0 2px 8px #127df62a}
+#scan{padding:0 17px}
+#motion{width:44px}
+figcaption{color:var(--muted);font-size:12px;font-weight:650;gap:7px;justify-content:center;letter-spacing:.012em;margin-top:10px}
+figcaption svg{width:17px;height:17px}
+
+/* Project gallery */
+#work{padding:55px 0 76px}
+h2{display:flex;align-items:center;gap:16px;font-size:clamp(30px,2.65vw,42px);font-weight:800;letter-spacing:-.055em}
+h2::before{content:"";width:6px;height:.79em;border-radius:1px;transform:skew(-18deg);background:var(--blue);box-shadow:9px 0 var(--sky);margin:0 3px 0 4px}
+.filters{gap:7px;border-radius:50px;background:var(--inactive);padding:4px;border:1px solid var(--line)}
+.filters button{padding:9px 18px;border-radius:50px;font-size:14px;color:var(--soft)}
+.filters button:hover{color:var(--blue)}
+.filters [aria-pressed=true]{background:var(--surface);color:var(--blue);box-shadow:0 2px 7px #1e508a23}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:32px}
+.project{position:relative;border-radius:21px;padding:0 24px 26px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 28px #29497408;overflow:hidden;font-weight:500;transition:transform .34s,border-color .34s,box-shadow .34s}
+.art{margin:0 -24px;overflow:hidden;border-bottom:1px solid var(--line);position:relative}
+.art canvas{display:block;width:100%;height:auto;transition:transform .48s cubic-bezier(.2,.6,.28,1)}
+.art::after{content:"";inset:0;position:absolute;pointer-events:none;background:linear-gradient(115deg,transparent 30%,#fff7 50%,transparent 70%);transform:translateX(-105%)}
+.project:is(:hover,:focus-visible){transform:translateY(-6px);border-color:var(--sky);box-shadow:0 17px 44px #0079ff1f}
+.project:is(:hover,:focus-visible) .art::after{transition:transform .82s;transform:translateX(105%)}
+.project:is(:hover,:focus-visible) canvas{transform:scale(1.09) translate(var(--px,0),var(--py,0))}
+.label{margin-top:23px;color:var(--blue);font:600 12px Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+h3{margin:10px 0;font-size:clamp(20px,1.52vw,24px);letter-spacing:-.038em;font-weight:800}
+h3 svg{width:18px;transition:transform .3s}
+.project:hover h3 svg{transform:translate(3px,-3px)}
+.project p{font-size:15px}
+#about,footer{border-top:1px solid var(--line)}
+#about{display:grid;grid-template-columns:34% 1fr;padding:68px 0;gap:10px}
+#about p{max-width:42em;font-size:18px;margin-bottom:22px}
+#about p:first-child{color:var(--ink);font-size:23px;font-weight:650;line-height:1.5;letter-spacing:-.025em}
+#about a{width:fit-content;gap:9px;color:var(--blue)}
+#about a:hover{text-decoration:underline}
+.trace{margin-top:20px;width:73%;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.trace canvas{display:block;width:100%;height:auto}
+footer{padding:32px 0;color:var(--muted);font-size:14px}
+@keyframes arrive{from{opacity:0;transform:translateY(21px)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes jump{50%{transform:translateY(3px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #32bcff0c,0 0 12px #24adffaa}}
+.paused .radar,.paused .eyebrow i,.paused .tag::after,.paused .primary svg{animation-play-state:paused}
+.stage:not(.bee-view) .tag::after{content:"";position:absolute;left:-45px;top:12px;width:90px;height:90px;margin-top:-45px;border-radius:50%;border:2px solid #00aeff;box-shadow:0 0 16px #50ddffcc,inset 0 0 17px #38e9ff;animation:lidar 3.8s ease-out infinite;pointer-events:none}
+.paused .stage:not(.bee-view) .tag::after{animation-play-state:paused}
+@keyframes lidar{
+  0%,14%{opacity:0;transform:scaleY(.21) scale(.72)}
+  20%{opacity:.88}
+  59%,100%{opacity:0;transform:scaleY(.21) scale(3.7)}
 }
 @media(max-width:760px){
-.wrap{width:89%}.bar{height:67px}.brand{font-size:17px;gap:7px}.brand img{width:26px}nav{gap:14px;font-size:13px}#theme{width:33px;height:33px}
-.hero{display:block;padding:51px 0 32px}.eyebrow{font-size:12px}h1{font-size:min(10.55vw,63px);margin:20px 0 18px}.intro p{max-width:29em}.actions{margin-top:24px;gap:21px;font-size:14px}.actions .primary{padding:14px 17px;gap:11px}
-figure{margin:22px auto 0;width:100%;max-width:460px}figcaption{font-size:9px}
-#work{padding:32px 0 44px}.heading{display:block}.filters{margin-top:19px;gap:1px}.filters button{font-size:13px;padding:9px 13px}
-.projects{margin-top:24px;row-gap:36px}.label{margin-top:16px;font-size:11px}
-#about{display:block;padding:38px 0}#about h2{margin-bottom:24px}#about p{font-size:16px}#about p:first-child{font-size:21px}
+  .stage:not(.bee-view) .tag::after{zoom:.65}
 }
-@media(max-width:580px){.projects{grid-template-columns:1fr}h3{font-size:22px}}
-@media(max-width:415px){nav a:first-child{display:none}.filters button{padding:9px 10px}.actions{gap:16px}.actions a{gap:6px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.art canvas{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  .stage:not(.bee-view) .tag::after{display:none}
+}
+@media(min-width:1101px) and (max-height:820px){
+  .hero-inner{padding:25px 0}
+  .stage{max-width:max(560px,85vh);justify-self:center;margin-left:0}
+  .bar{height:74px}
+}
+@media(max-width:1100px){
+  .wrap{width:90%}.hero-inner{padding:45px 0}.stage{width:111%;margin-left:-3%}
+  .projects{gap:20px}.project{padding:0 18px 22px}.art{margin:0 -18px}
+  .label{font-size:11px}.tag{font-size:11px}.tag span{right:29px;bottom:29px}.tag::before{width:42px}
+  .actions{margin-top:28px}.actions a{padding:0 19px;height:49px}
+  nav{gap:23px}.bar{height:74px}.brand{font-size:20px}
+}
+@media(max-width:940px){
+  .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .github span,.github .out{display:none}.github{padding:10px}
+  nav{left:55%}.panel{gap:6px}.switch button{padding:0 10px}.panel button{font-size:12px}
+  #scan{width:40px;padding:0}#scan span{display:none}#motion{width:40px}
+  .switch,#motion,#scan{height:40px}
+  .intro p{font-size:16px}.actions{gap:10px}.actions a{padding:0 15px;font-size:14px}
+}
+@media(max-width:760px){
+  .bar{height:68px}.brand{font-size:19px;gap:6px}.brand img{width:32px}.tools{gap:9px}
+  nav{display:none}.github,#theme{width:37px;height:37px;justify-content:center}.tools svg{width:18px}
+  .hero-inner{display:block;padding:46px 0 28px}.intro{padding-bottom:0}
+  .hero{background:radial-gradient(ellipse 85% 46% at 55% 74%,var(--haze),transparent 80%),linear-gradient(178deg,var(--bg) 22%,var(--cloud))}
+  .horizon::before{mask-image:linear-gradient(0deg,#000,transparent 79%);background-size:38px 38px}
+  h1{font-size:min(10.85vw,62px);margin:15px 0 17px}.intro p{max-width:29em;font-size:16px;line-height:1.6}
+  .actions{margin-top:23px;gap:13px}.actions a{height:46px;padding:0 18px;gap:9px;font-size:14px}
+  .stage{margin:14px auto 0;width:100%;max-width:480px}
+  .panel{margin-top:8px;gap:8px}.switch button{padding:0 12px}
+  #work{padding:33px 0 42px}.heading{display:block}
+  .filters{width:fit-content;gap:2px;margin-top:17px}.filters button{font-size:13px;padding:8px 13px}
+  .projects{margin-top:22px}.label{margin-top:17px}
+  #about{display:block;padding:38px 0}#about h2{margin-bottom:24px}#about p{font-size:16px}#about p:first-child{font-size:21px}
+  .trace{display:none}footer{font-size:13px}
+}
+@media(max-width:580px){
+  .projects{grid-template-columns:1fr}.stage{width:111%;margin-left:-5.5%}.intro p{font-size:15px}
+  .tag span{right:24px;bottom:24px;font-size:10px;padding:3px 6px}.tag::before{width:35px}
+  .panel{margin-top:12px}.project{padding:0 21px 24px}.art{margin:0 -21px}h3{font-size:22px}
+}
+@media(max-width:369px){
+  .actions{gap:8px}.actions a{font-size:13px;padding:0 12px}
+  .filters button{padding:7px 9px}.switch button{padding:0 8px}
+  .brand{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}
+}
+
+/* Manrope font license
+Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
