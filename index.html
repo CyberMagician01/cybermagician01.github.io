@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberMagician01 — Embodied AI &amp; Computer Vision</title>
+<meta name="description" content="Explore CyberMagician01’s open-source work on quadruped mapping, warehouse simulation, honeybee tracking and annotation tools.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<script src="site.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19" stroke="currentColor" fill="none" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.2.8-.5v-2.3c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7 0-.7 0-.7 1.2.1 1.8 1.3 1.8 1.3 1.1 1.9 2.8 1.4 3.5 1.1.1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.4 3.3 1.2a11.3 11.3 0 0 1 5.9 0c2.3-1.6 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.1c0 .3.2.6.8.5A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="brand" href="#top"><img width="34" height="34" src="mark.svg" alt="">CyberMagician01</a>
+<nav aria-label="Main"><a href="#work">Projects</a><a href="#about">About</a>
+<button id="theme" aria-label="Switch color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path class="moon" d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1V4M12 20V23M1 12H4M20 12H23M4 4L6 6M18 18L20 20M4 20L6 18M18 6L20 4"/></g></svg></button></nav>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-label="Introduction">
+<div class="intro">
+<div class="eyebrow"><span></span> Hi, I’m CyberMagician01</div>
+<h1>Embodied AI &amp;<br>Computer <em>Vision</em><b>.</b></h1>
+<p>I build software to help robots map their surroundings and to track individual bees in a crowded hive.</p>
+<div class="actions">
+<a class="primary" href="#work">Explore projects <svg viewBox="0 0 24 24"><path d="M12 3V21M4 13L12 21 20 13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+<a href="https://github.com/CyberMagician01"><svg><use href="#git"/></svg>GitHub<svg class="out"><use href="#arrow"/></svg></a>
+</div>
+</div>
+<figure aria-label="Illustration of a quadruped robot scanning a point cloud landscape">
+<canvas aria-hidden="true" width="1200" height="920"></canvas>
+<img alt="" src="robot.svg" width="600" height="460">
+<figcaption>Fig. 01 &nbsp;/&nbsp; Quadruped mapping</figcaption>
+</figure>
+</section>
+<section id="work" aria-labelledby="work-title">
+<div class="heading"><h2 id="work-title">Selected projects</h2>
+<div class="filters" role="group" aria-label="Filter projects">
+<button data-filter="all" aria-pressed="true">All</button>
+<button data-filter="robotics" aria-pressed="false">Embodied AI</button>
+<button data-filter="vision" aria-pressed="false">Computer vision</button>
+</div></div>
+<div class="projects">
+<a class="project" data-topic="robotics" href="https://github.com/CyberMagician01/Unitree_Go2_co-3dSlam_ATLAS">
+<div class="art map"><canvas width="780" height="360"></canvas></div>
+<div class="label">Robotics &nbsp;/&nbsp; ROS 2 · FAST-LIO</div>
+<h3>Go2 ATLAS <svg><use href="#arrow"/></svg></h3>
+<p>A framework for combining 3D maps from multiple Unitree Go2 quadrupeds.</p></a>
+<a class="project" data-topic="vision" href="https://github.com/CyberMagician01/yolo_indoor">
+<div class="art bees"><canvas width="780" height="360"></canvas></div>
+<div class="label">Tracking &nbsp;/&nbsp; YOLO · ViTPose</div>
+<h3>Indoor Bee Tracking <svg><use href="#arrow"/></svg></h3>
+<p>Match bees across video frames using their appearance, pose and motion, even when paths cross.</p></a>
+<a class="project" data-topic="robotics" href="https://github.com/CyberMagician01/cks">
+<div class="art warehouse"><canvas width="780" height="360"></canvas></div>
+<div class="label">Simulation &nbsp;/&nbsp; C++</div>
+<h3>Warehouse Simulator <svg><use href="#arrow"/></svg></h3>
+<p>Simulate how robots move goods between storage racks in a multi-level warehouse.</p></a>
+<a class="project" data-topic="vision" href="https://github.com/CyberMagician01/Bee-Keypoint-Annotator">
+<div class="art pose"><canvas width="780" height="360"></canvas></div>
+<div class="label">Pose annotation &nbsp;/&nbsp; Python</div>
+<h3>Bee Keypoint Annotator <svg><use href="#arrow"/></svg></h3>
+<p>Mark each bee’s head and tail, then carry those labels into adjacent frames for review.</p></a>
+<a class="project" data-topic="vision" href="https://github.com/CyberMagician01/Bee-TrackID-Corrector">
+<div class="art tracks"><canvas width="780" height="360"></canvas></div>
+<div class="label">Identity review &nbsp;/&nbsp; Python</div>
+<h3>Bee Track ID Corrector <svg><use href="#arrow"/></svg></h3>
+<p>Replay video alongside individual tracks to find and fix identity swaps.</p></a>
+<a class="project" data-topic="vision" href="https://github.com/CyberMagician01/label_data_flywheel">
+<div class="art data"><canvas width="780" height="360"></canvas></div>
+<div class="label">Training data &nbsp;/&nbsp; Python</div>
+<h3>Bee Data Flywheel <svg><use href="#arrow"/></svg></h3>
+<p>Flag uncertain predictions for human review and use corrected labels in the next training round.</p></a>
+</div></section>
+<section id="about"><h2>About me</h2><div>
+<p>How does a robot recognize a place it has already visited? How do we know we’re still following the same bee after it disappears behind another?</p>
+<p>Both questions draw me to perception over time. I work on 3D mapping and visual tracking, and I build tools that let people check a model’s decisions against the original footage. I’m also interested in how to evaluate robot behavior in simulation.</p>
+<a href="https://github.com/CyberMagician01?tab=repositories">Browse my repositories <svg class="out"><use href="#arrow"/></svg></a>
+</div></section>
+</main>
+<footer class="wrap"><span>© 2026 CyberMagician01</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
